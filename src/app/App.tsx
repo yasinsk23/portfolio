@@ -13,14 +13,27 @@ import { Work } from './pages/Work'
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
+    let timer: number | undefined
     if (hash) {
-      const target = document.querySelector(hash)
-      if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50)
-        return
+      const id = decodeURIComponent(hash.slice(1))
+      let attempts = 0
+      const scrollToTarget = () => {
+        const target = document.getElementById(id)
+        if (target) {
+          timer = window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50)
+          return
+        }
+        // The previous page may still be playing its exit animation, so the
+        // target can mount a moment after the location changes.
+        if (attempts++ < 25) timer = window.setTimeout(scrollToTarget, 80)
       }
+      scrollToTarget()
+    } else {
+      window.scrollTo({ top: 0 })
     }
-    window.scrollTo({ top: 0 })
+    return () => {
+      if (timer) window.clearTimeout(timer)
+    }
   }, [pathname, hash])
   return null
 }
