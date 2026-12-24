@@ -124,3 +124,119 @@ export const education = [
     detail: '',
   },
 ]
+
+export type CuratedApp = {
+  slug: string
+  name: string
+  category: string
+  description: string
+  note: string
+  tint: string
+  tags: string[]
+  license: string
+  repo: string
+  live?: string
+}
+
+// Open-source apps and experiments from GitHub, curated with links back to
+// their original repositories and authors.
+export const funApps: CuratedApp[] = [
+  {
+    slug: 'excalidraw',
+    name: 'Excalidraw',
+    category: 'Whiteboard',
+    tint: '#e3e4f7',
+    description: 'A hand-drawn-style virtual whiteboard for sketching diagrams, flows and wireframes right in the browser.',
+    note: 'Great for mapping an idea or system architecture before turning it into code.',
+    tags: ['Diagrams', 'Collaboration', 'Browser'],
+    license: 'MIT',
+    repo: 'excalidraw/excalidraw',
+    live: 'https://excalidraw.com/',
+  },
+  {
+    slug: 'piskel',
+    name: 'Piskel',
+    category: 'Pixel art',
+    tint: '#eee6da',
+    description: 'A simple web-based sprite editor for making pixel art and animated sprites.',
+    note: 'A playful creative tool that runs fully in the browser - perfect for game art experiments.',
+    tags: ['Sprites', 'Animation', 'Creative'],
+    license: 'Apache-2.0',
+    repo: 'piskelapp/piskel',
+    live: 'https://www.piskelapp.com/',
+  },
+  {
+    slug: '2048',
+    name: '2048',
+    category: 'Puzzle game',
+    tint: '#e2efe6',
+    description: 'The original sliding-tile puzzle: combine matching numbers and try to reach 2048.',
+    note: 'A tiny, clean JavaScript game and a classic example of a simple idea done well.',
+    tags: ['JavaScript', 'Game', 'Open source'],
+    license: 'MIT',
+    repo: 'gabrielecirulli/2048',
+    live: 'https://play2048.co/',
+  },
+  {
+    slug: 'evolution-of-trust',
+    name: 'The Evolution of Trust',
+    category: 'Interactive guide',
+    tint: '#f1e4e1',
+    description: "Nicky Case's playable explanation of the game theory behind trust and cooperation.",
+    note: 'Makes game theory and decision-making interactive instead of just theoretical.',
+    tags: ['Game theory', 'Interactive', 'Story'],
+    license: 'CC0-1.0',
+    repo: 'ncase/trust',
+    live: 'https://ncase.me/trust/',
+  },
+]
+
+export const experimentals: CuratedApp[] = [
+  {
+    slug: 'tensorflow-playground',
+    name: 'TensorFlow Playground',
+    category: 'Neural networks',
+    tint: '#e3e4f7',
+    description: 'A tiny neural network you can train in the browser by adjusting features, layers and learning settings.',
+    note: 'A hands-on way to build intuition for machine learning without any local setup.',
+    tags: ['Machine learning', 'Visualization', 'Browser'],
+    license: 'Apache-2.0',
+    repo: 'tensorflow/playground',
+    live: 'https://playground.tensorflow.org/',
+  },
+  {
+    slug: 'loopy',
+    name: 'LOOPY',
+    category: 'Systems thinking',
+    tint: '#e2efe6',
+    description: 'Draw a system of feedback loops and watch how the parts influence each other over time.',
+    note: 'An experimental tool for modelling ideas - useful for thinking in systems instead of straight lines.',
+    tags: ['Systems', 'Simulation', 'Creative'],
+    license: 'CC0-1.0',
+    repo: 'ncase/loopy',
+    live: 'https://ncase.me/loopy/',
+  },
+  {
+    slug: 'algorithm-visualizer',
+    name: 'Algorithm Visualizer',
+    category: 'Algorithms',
+    tint: '#eee6da',
+    description: 'An interactive platform for visualizing algorithms and data structures step by step from code.',
+    note: 'Turns data structures and algorithms practice into something visual and explorable.',
+    tags: ['DSA', 'Visualization', 'Learning'],
+    license: 'MIT',
+    repo: 'algorithm-visualizer/algorithm-visualizer',
+    live: 'https://algorithm-visualizer.org/',
+  },
+  {
+    slug: 'micrograd',
+    name: 'micrograd',
+    category: 'ML from scratch',
+    tint: '#f1e4e1',
+    description: "Andrej Karpathy's tiny scalar autograd engine and neural-network library with a PyTorch-like API.",
+    note: 'A compact read-through experiment that shows how backpropagation actually works under the hood.',
+    tags: ['Python', 'Autograd', 'Deep learning'],
+    license: 'MIT',
+    repo: 'karpathy/micrograd',
+  },
+]

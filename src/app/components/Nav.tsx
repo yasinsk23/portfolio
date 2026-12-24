@@ -37,9 +37,13 @@ export function Nav() {
         <Link to="/" className="text-[15px] font-medium">
           {site.name}
         </Link>
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-4 sm:gap-6">
           <NavLink to="/#projects" className={cx('link-draw text-[14px] transition-colors', location.pathname === '/' ? 'text-fg' : 'text-muted hover:text-fg')}>
             Projects
+          </NavLink>
+          <NavLink to="/playground" className={({ isActive }) => cx('link-draw text-[14px] transition-colors', isActive ? 'text-fg' : 'text-muted hover:text-fg')}>
+            <span className="sm:hidden">Lab</span>
+            <span className="hidden sm:inline">Playground</span>
           </NavLink>
           <NavLink to="/about" className={({ isActive }) => cx('link-draw text-[14px] transition-colors', isActive ? 'text-fg' : 'text-muted hover:text-fg')}>
             About

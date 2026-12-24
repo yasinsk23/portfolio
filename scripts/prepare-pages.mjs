@@ -17,9 +17,12 @@ mkdirSync(output, { recursive: true })
 cpSync(source, output, { recursive: true })
 
 const html = readFileSync(join(output, 'index.html'), 'utf8')
-const routes = ['about']
+const routes = ['about', 'playground']
 const siteSource = readFileSync(join(root, 'src', 'data', 'site.ts'), 'utf8')
-for (const match of siteSource.matchAll(/slug:\s*'([^']+)'/g)) {
+const projectsStart = siteSource.indexOf('export const projects')
+const projectsEnd = siteSource.indexOf('export const bySlug')
+const projectsSource = siteSource.slice(projectsStart, projectsEnd)
+for (const match of projectsSource.matchAll(/slug:\s*'([^']+)'/g)) {
   routes.push(`work/${match[1]}`)
 }
 
