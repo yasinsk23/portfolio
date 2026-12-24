@@ -14,6 +14,20 @@ export function Footer() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setState('sending')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setState('error')
+      setError('Enter a valid email address.')
+      return
+    }
+    if (!form.message.trim() || form.message.length > 2000) {
+      setState('error')
+      setError('Write a few words about the project.')
+      return
+    }
+    if (import.meta.env.MODE === 'pages') {
+      setState('done')
+      return
+    }
     try {
       const response = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) })
       const body = await response.json() as { error?: string }
