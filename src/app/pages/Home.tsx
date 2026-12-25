@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { education, experimentals, funApps, learnApps, projects, site, skills, type CuratedApp } from '../../data/site'
+import { education, experimentals, funApps, projects, site, skills } from '../../data/site'
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
@@ -91,36 +91,59 @@ export function Home() {
           </Link>
         </div>
         <Reveal delay={0.1} className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-muted">
-          <p>
-            {funApps.length + experimentals.length + learnApps.length} hand-picked open-source apps and experiments from GitHub, including
-            brand-new launches and single-star finds.
-          </p>
+          <p>A hand-picked shelf of fun open-source apps and experiments from GitHub, alongside my own projects.</p>
         </Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          <PlaygroundCard
-            index={0}
-            to="/playground#fun-apps"
-            title="Fun apps"
-            description="Browser games, playful generators and handy creative tools - from a quick word game to a full whiteboard or CAD sketchpad."
-            apps={funApps}
-            tint="#e2efe6"
-          />
-          <PlaygroundCard
-            index={1}
-            to="/playground#experimentals"
-            title="Experimentals"
-            description="Creative coding, generative art, procedural worlds and browser toys that exist just to be explored."
-            apps={experimentals}
-            tint="#e3e4f7"
-          />
-          <PlaygroundCard
-            index={2}
-            to="/playground#learn-simulate"
-            title="Learn & simulate"
-            description="Interactive lessons and simulations for computer science, maths, physics, electronics and machine learning."
-            apps={learnApps}
-            tint="#f1e4e1"
-          />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <Reveal>
+            <Link
+              to="/playground#fun-apps"
+              className="group block h-full rounded-card border border-line p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-8"
+              style={{ background: '#e2efe6' }}
+            >
+              <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted">Collection 01</p>
+              <h3 className="mt-2 font-display text-[38px] sm:text-[48px]">Fun apps</h3>
+              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
+                Playful browser-friendly tools to sketch, make pixel art, play a quick game, or explore an idea.
+              </p>
+              <ul className="mt-6 space-y-2 border-t border-fg/10 pt-4 text-[14.5px]">
+                {funApps.map((app) => (
+                  <li key={app.slug} className="flex items-center justify-between gap-4">
+                    <span>{app.name}</span>
+                    <span className="text-[13px] text-muted">{app.category}</span>
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium">
+                Browse fun apps
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Link
+              to="/playground#experimentals"
+              className="group block h-full rounded-card border border-line p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-8"
+              style={{ background: '#e3e4f7' }}
+            >
+              <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted">Collection 02</p>
+              <h3 className="mt-2 font-display text-[38px] sm:text-[48px]">Experimentals</h3>
+              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
+                Interactive experiments for learning about neural networks, algorithms, systems and ML from scratch.
+              </p>
+              <ul className="mt-6 space-y-2 border-t border-fg/10 pt-4 text-[14.5px]">
+                {experimentals.map((app) => (
+                  <li key={app.slug} className="flex items-center justify-between gap-4">
+                    <span>{app.name}</span>
+                    <span className="text-[13px] text-muted">{app.category}</span>
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium">
+                Browse experimentals
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 
@@ -186,52 +209,6 @@ export function Home() {
         </ol>
       </section>
     </>
-  )
-}
-
-function PlaygroundCard({
-  index,
-  to,
-  title,
-  description,
-  apps,
-  tint,
-}: {
-  index: number
-  to: string
-  title: string
-  description: string
-  apps: CuratedApp[]
-  tint: string
-}) {
-  const preview = apps.slice(0, 4)
-  return (
-    <Reveal delay={index * 0.08}>
-      <Link
-        to={to}
-        className="group flex h-full flex-col rounded-card border border-line p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-7"
-        style={{ background: tint }}
-      >
-        <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted">
-          Collection 0{index + 1} · {apps.length} apps
-        </p>
-        <h3 className="mt-2 font-display text-[34px] leading-[1.05] sm:text-[40px]">{title}</h3>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-muted">{description}</p>
-        <ul className="mt-6 space-y-2 border-t border-fg/10 pt-4 text-[14px]">
-          {preview.map((app) => (
-            <li key={app.slug} className="flex items-baseline justify-between gap-4">
-              <span className="min-w-0 truncate">{app.name}</span>
-              <span className="shrink-0 text-[12.5px] text-muted">★ {app.stars.toLocaleString('en-US')}</span>
-            </li>
-          ))}
-          {apps.length > preview.length && <li className="pt-1 text-[12.5px] text-muted">+ {apps.length - preview.length} more</li>}
-        </ul>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[14.5px] font-medium">
-          Browse all {apps.length}
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </Link>
-    </Reveal>
   )
 }
 
