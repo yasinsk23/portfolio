@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { education, experimentals, funApps, projects, site, skills } from '../../data/site'
+import { education, projects, site, skills } from '../../data/site'
 import { Lines, Magnetic, Parallax, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
@@ -78,72 +78,6 @@ export function Home() {
           {projects.map((p, i) => (
             <WorkCard key={p.slug} project={p} index={i} />
           ))}
-        </div>
-      </section>
-
-      {/* Playground */}
-      <section id="playground" className="mx-auto max-w-[1400px] scroll-mt-20 px-5 pt-32 sm:px-8 sm:pt-44">
-        <div className="flex items-end justify-between gap-6">
-          <Lines as="h2" className="font-display text-[44px] sm:text-[64px]" lines={['Playground']} />
-          <Link to="/playground" className="link-draw mb-1 inline-flex shrink-0 items-center gap-1.5 text-[15px] font-medium">
-            Explore all
-            <ArrowUpRight className="size-4" />
-          </Link>
-        </div>
-        <Reveal delay={0.1} className="mt-4 max-w-xl text-pretty text-[16px] leading-relaxed text-muted">
-          <p>A hand-picked shelf of fun open-source apps and experiments from GitHub, alongside my own projects.</p>
-        </Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <Reveal>
-            <Link
-              to="/playground#fun-apps"
-              className="group block h-full rounded-card border border-line p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-8"
-              style={{ background: '#e2efe6' }}
-            >
-              <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted">Collection 01</p>
-              <h3 className="mt-2 font-display text-[38px] sm:text-[48px]">Fun apps</h3>
-              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-                Playful browser-friendly tools to sketch, make pixel art, play a quick game, or explore an idea.
-              </p>
-              <ul className="mt-6 space-y-2 border-t border-fg/10 pt-4 text-[14.5px]">
-                {funApps.map((app) => (
-                  <li key={app.slug} className="flex items-center justify-between gap-4">
-                    <span>{app.name}</span>
-                    <span className="text-[13px] text-muted">{app.category}</span>
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium">
-                Browse fun apps
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Link
-              to="/playground#experimentals"
-              className="group block h-full rounded-card border border-line p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-8"
-              style={{ background: '#e3e4f7' }}
-            >
-              <p className="text-[12.5px] uppercase tracking-[0.16em] text-muted">Collection 02</p>
-              <h3 className="mt-2 font-display text-[38px] sm:text-[48px]">Experimentals</h3>
-              <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-                Interactive experiments for learning about neural networks, algorithms, systems and ML from scratch.
-              </p>
-              <ul className="mt-6 space-y-2 border-t border-fg/10 pt-4 text-[14.5px]">
-                {experimentals.map((app) => (
-                  <li key={app.slug} className="flex items-center justify-between gap-4">
-                    <span>{app.name}</span>
-                    <span className="text-[13px] text-muted">{app.category}</span>
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium">
-                Browse experimentals
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </Link>
-          </Reveal>
         </div>
       </section>
 
